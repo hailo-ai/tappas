@@ -31,6 +31,58 @@ Hailo TAPPAS - Optimized Execution of Video-Processing Pipelines
 
 ----
 
+Deprecation notice: content removed in v5.6.0
+---------------------------------------------
+
+.. warning::
+
+   The next release, TAPPAS v5.6.0, removes components that no current Hailo application uses.
+   If you depend on one of them, stay on v5.5.0 or copy the component from the v5.5.0 tag into
+   your own project.
+
+**GStreamer elements**
+
+* ``hailocounter``, ``hailogallery``, ``hailonvalve``
+* ``hailoexportfile``, ``hailoexportzmq``, ``hailoimportzmq`` (the build no longer depends on ZeroMQ)
+* ``hailonv12togray``, ``hailograytonv12``
+* ``hailomuxer``: the ``sync-counters`` property and the counter meta API (``gst_hailo_counter_meta.hpp``)
+* The ``gsthailotracers`` GStreamer tracers
+
+**Postprocesses and croppers**
+
+* Postprocesses: ``face_detection_post``, ``nanodet_post``, ``semantic_segmentation``, ``depth_estimation``,
+  ``centerpose_post``, ``mspn_post``, ``ocr_post``, ``re_id``, ``face_attributes_post``,
+  ``person_attributes_post``, ``face_recognition_post``, ``debug``
+* Croppers: ``lpr_croppers``, ``re_id``, ``mspn``, ``vms_croppers``, ``detection_croppers``
+* App libraries: ``lpr_overlay``, ``lpr_ocrsink``, ``re_id_overlay``, ``re_id_dewarp``, ``vms_face_align``,
+  ``hailo_cv_singleton`` (``hailo-tappas-core.pc`` no longer links it)
+
+The kept postprocesses are ``mobilenet_ssd``, ``yolo_hailortpp``, ``scrfd``, ``yolov8pose``, ``yolov5seg``,
+``classification``, ``yolo_post`` and the ``whole_buffer`` cropper.
+
+**Python**
+
+* The ``gsthailo`` package and the postprocess Python bindings. The wheel and the Debian package contain
+  only the ``hailo`` module.
+* The ``pyhailotracker`` module
+
+**Tools and scripts**
+
+* Tools: ``run_app``, ``trace_analyzer``, ``cross_compiler``, ``decoding_display_pipeline``, ``gst_loop``
+* ``hailo_shortcuts.bash`` and its aliases ``tappas_compile``, ``identify`` and ``scan``
+* ``scripts/vaapi`` and ``install_gstreamer.sh`` (with the RTSP patch for GStreamer 1.14 and 1.16)
+
+**Platforms and install options**
+
+* Rockchip support (``--target-platform rockchip``)
+* Cross compilation: the ``--cross-compile-arch`` option of ``install.sh`` and the ``--cross-file`` option
+  of ``install_hailo_gstreamer.sh``
+* The ``--compile-libgsthailo`` option of ``install_hailo_gstreamer.sh``
+* The ``apps`` and ``tracers`` meson targets, and the ``apps_install_dir`` and ``install_lpr`` meson options
+* The ``cxxopts`` dependency: ``hailo-tappas-core.pc`` no longer exports ``cxxopts_includedir``
+
+----
+
 Overview
 --------
 
